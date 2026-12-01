@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="detalhe">
+<!--
+======================================================
+  FOLTTSFLIX  -  PÁGINA DE DETALHES: ROUND 6
+======================================================
+Esta página mostra tudo sobre um título: trailer, informações,
+episódios, títulos parecidos e o link para assistir.
+
+COMO CRIAR A PÁGINA DE UM FILME NOVO
+1. Copie este arquivo e renomeie. Ex: detalhe-meu-filme.html
+2. Troque os textos (título, sinopse, elenco, gêneros...).
+3. Coloque as imagens nas pastas img/capas e img/fundos
+   e troque os endereços (src) nesta página.
+4. Troque o código do trailer do YouTube (procure por "TRAILER").
+5. Troque o link do botão Assistir (procure por "ASSISTIR").
+6. Na index.html, faça um card apontar para esta página:
+   <a class="card-link" href="detalhe-meu-filme.html">
+======================================================
+-->
+<head>
+  <!-- ========== CONFIGURAÇÕES DA PÁGINA (não aparecem na tela) ========== -->
+
+  <!-- charset UTF-8: permite usar acentos (ç, ã, é...) -->
+  <meta charset="UTF-8">
+  <!-- viewport: faz o site se ajustar à tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title: o texto que aparece na aba do navegador -->
+  <title>Round 6 | Folttsflix</title>
+  <!-- description: o resumo que aparece no Google -->
+  <meta name="description" content="Centenas de pessoas endividadas aceitam participar de
+brincadeiras infantis por um prêmio bilionário. Mas quem perde não sai vivo do jogo.">
+  <!-- ícone da aba do navegador (favicon) -->
+  <link rel="icon" href="img/favicon.png">
+  <!-- Fontes do Google: a letra "Inter" e os ícones "Material Symbols" -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://googleapis.com">
+
+  <!-- NOSSO ESTILO: todo o visual do site está neste arquivo -->
+  <link rel="stylesheet" href="css/estilo.css">
+
+  <!-- NOSSO JAVASCRIPT: perfis, busca, Minha lista, som do trailer...
+       Ele fica aqui em cima para decidir, antes da página aparecer,
+       se a tela "Quem está assistindo?" deve ser mostrada. -->
+  <script src="js/script.js"></script>
+</head>
+
+<body>
+
+  <!-- =========================================================================
+       1. CABEÇALHO: logo, menu, busca e perfil (fica preso no topo)
+       ========================================================================= -->
+  <header class="cabecalho">
+
+    <!-- Logo: clique nele para voltar à página inicial.
+         TROQUE a imagem img/logo.png pela logo da SUA plataforma! -->
+    <a class="logo" href="index.html">
+      <img src="img/logo.png" alt="Folttsflix - página inicial">
+    </a>
+
+    <!-- Menu: os links com # levam até uma parte da página inicial -->
+    <nav class="menu" aria-label="Menu principal">
+      <!-- "Navegar" só aparece no celular -->
+      <span class="menu-botao" tabindex="0">Navegar <span class="material-symbols-outlined">arrow_drop_down</span></span>
+      <div class="menu-links">
+        <a class="menu-link" href="index.html">Início</a>
+        <a class="menu-link ativo" href="index.html#series">Séries</a>
+        <a class="menu-link" href="index.html#filmes">Filmes</a>
+        <a class="menu-link" href="index.html#em-alta">Bombando</a>
+      </div>
+    </nav>
+ <!-- Fazer detalhe round 6 parte 3 -->

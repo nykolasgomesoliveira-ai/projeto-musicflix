@@ -1,0 +1,2301 @@
+:root {
+    /* Cores principais */
+    --cor-principal: #e50914;
+    --cor-principal-escura: #b20710;
+    --cor-fundo: #141414;
+    --cor-fundo-card: #181818;
+    --cor-fundo-claro: #2f2f2f;
+    --cor-borda: #404040;
+
+    /* Cores dos textos */
+    --cor-texto: #ffffff;
+    --cor-texto-suave: #e5e5e5;
+    --cor-texto-apagado: #a3a3a3;
+    --cor-relevancia: #46d369;
+
+    /* Fonte (tipo de letra) carregada do Google Fonts do HTML */
+    --fonte: "Inter", "Helvetica Neue", Arial, sans-serif;
+
+    /* Medidas */
+    --margem-lateral: 4%;
+    --arredondado: 4px;
+    --espaco-cards: 0.4vw;
+    --cards-por-fileira: 6;
+    --top10-por-fileira: 5;
+    --zoom-card: 1.15;
+    --altura-cabecalho: 68px;
+}
+
+    /* 2.CONFIGUCAÇÕES GERAIS*/
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background-color: var(--cor-fundo);
+        color: var(--cor-texto);
+        font-family: var(--fonte);
+        font-size: 16px;
+        line-height: 1.4;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Links: tiramos o sublinhado e usamos a cor do texto ao redor */
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+
+    /* Imagens nunca passam do tamanho da caixa onde estão */
+    img {
+        display: block;
+        max-width: 100%;
+    }
+
+    /* Ícone do google (Material symbols) */
+    .material-symbols-outlined {
+        font-size: 1.5em;
+        line-height: 1;
+        vertical-align: middle;
+        user-select: none;
+    }
+        /* Deixa o ícone "pintado por dentro" (preenchido) */
+        .icone-cheio {
+            font-variation-settings: "FILL" 1;
+    }
+
+    /* Esconde um texto da tela, ,as leitores de tela (para pessoas cegas) ainda conseguem ler. Isso se chama acessibilidade! */
+    .apenas-leitor {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    /* Contorno branco quando navegamos usando a tecla TAB */
+    :focus-visible {
+        outline: 2px solid var(--cor-texto);
+        outline-offset: 3px;
+    }
+    
+/* 3. CABEÇALHO (Menu no topo) */
+.cabecalho {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--altura-cabecalho);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 2.5vw;
+    padding: 0 var(--margem-lateral);
+    /* Degradê: preto em cima, sumindo para baixo */
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75) 10%, transparent);
+    transition: background-color 0.4s;
+}
+
+/* EFEITO NETFLIX: o cabeçalho fica escuro quando você rola a página. Quando coloca a classe "rolou" é o JavaScript (js/script.js) */
+.cabecalho.rolou {
+    background-color: var(--cor-fundo);
+}
+
+.logo img {
+    height: clamp(22px, 2.3vw, 34px); /* clamp(mínimo, ideal, maximo) */
+    width: auto;
+}
+
+/* ----- Menu de navegação ----- */
+.menu {
+    position: relative;
+}
+
+/* Botão "Navegar" - só aparece no celular (veja a parte 15) */
+.menu-botao {
+    display: none;
+    align-items: center;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.menu-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.menu-link {
+    font-size: 0.875rem;
+    color: var(--cor-texto-suave);
+    transition: color 0.3s;
+    white-space: nowrap; /* não deixa o texto quebrar linha */
+}
+
+/* Link da página atual fica em negrito */
+.menu-link.ativo {
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+/* ----- Lado direito: busca, sino e perfil ----- */
+.cabecalho-direita {
+    margin-left: auto; /* empurra este bloco para a direita */
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+/* Busca: a caixinha abre quando você clica na lupa  */
+.busca {
+    display: flex;
+    align-items: center;
+    border: 1px solid transparent;
+    padding: 0.3rem;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.busca-icone {
+    cursor: pointer;
+}
+
+.busca-campo {
+    width: 0;             /* começa fechada (largura zero) */
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--cor-texto);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: width 0.4s, padding 0.4s;
+}
+
+.busca-campo::placeholder {
+    color: var(--cor-texto-apagado);
+}
+
+/* O "x" que limpa a busca: deixamos ele cinza claro (o padrão é azul) */
+.busca-campo::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(1.8);
+    cursor: pointer;
+}
+
+/* :focus-within = quando algo DENTRO da busca está selecionado */
+.busca:focus-within {
+    background-color: rgba(0, 0, 0, 0.75);
+    border-color: var(--cor-texto);
+}
+
+.busca:focus-within .busca-campo {
+    width: 13rem;     /* abre a caixinha */
+    padding-left: 0.5rem;
+}
+
+.icone-sino {
+    position: relative;
+}
+
+/* Bolinho vermelho de notificação no sino */
+.sino-contador {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 999px;
+    background: var(--cor-principal);
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+}
+
+/* ----- perfil com menu que abre ao passar o mouse ----- */
+.perfil {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+}
+
+.perfil-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: var(--arredondado);
+}
+
+.perfil-seta {
+    transition: transform 0.3s;
+}
+
+.perfil-menu {
+    position: absolute;
+    top: calc(100% + 18px);
+    right: 0;
+    width: 220px;
+    padding: 0.75rem 0;
+    background: rgba(0, 0, 0, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.85rem;
+    /* escondido: invisível e sem poder clicar */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+/* "Ponte" invisível para o menu não fechar no caminho do mouse */
+.perfil-menu::before {
+    content: "";
+    position: absolute;
+    top: -20px;
+    left: 0;
+    right: 0;
+    height: 20px;
+}
+
+/* Mouse em cima do perfil (ou foco pelo teclado) = mostra o menu */
+.perfil:hover .perfil-menu,
+.perfil:focus-within .perfil-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+.perfil:hover .perfil-seta {
+    transform: rotate(180deg); /* gira a setinha */
+}
+
+.perfil-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 1rem;
+}
+
+.perfil-menu-item:hover {
+    text-decoration: underline;
+}
+
+.perfil-menu-item img {
+    width: 32px;
+    border-radius: var(--arredondado);
+}
+
+.perfil-menu hr {
+    border: none;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    margin: 0.5rem 0;
+}
+
+
+/*  ===================================
+  4. DESTAQUE PRINCIPAL (Banner gigante com trailer de fundo) 
+ ================================== */
+ .destaque {
+    position: relative;     /* os filmes com "absolute" se posicionam aqui */
+    height: 56.25vw;        /* 56.25% da largura = formato do video 16:9 */
+    min-height: 460px;
+    max-height: 100vh;
+    overflow: hidden;       /* corta o que passa da caixa */
+}
+
+/* Caixa que guarda a imagem e o vídeo do fundo */
+.destaque-midia {
+    position: absolute;
+    inset: 0;               /* inset: 0 = grudar em cima, embaixo e nos lados */
+    container-type: size;   /* permite usar as medidas cqw e cqh lá embaixo */
+}
+
+/* Imagem que aparece enquanto o trailer carrega */
+.destaque-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;     /* cobre tudo sem esticar a imagem */
+    object-position: center 38%;
+}
+
+/* O trailer do YouTube cobrindo toto o fundo.
+cqw = 1% da largura da caixa / cqh = 1% da altura da caixa */
+.video-fundo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 177.78cqh);   /* sempre cobre a caixa inteira */
+    height: max(100cqh, 56.25cqw);
+    /* translate centraliza; scale aumenta um pouco para esconder
+    o título e o logo do YouTube que ficam nas bordas */
+    transform: translate(-50%, -50%) scale(1.3);
+    border: 0;
+    pointer-events: none;   /* o mouse "atravessa" o video (sem pausar) */
+}
+
+/* Sombras por cima do video para o texto ficar legivel */
+.destaque-sombra {
+    position: absolute;
+    inset: 0;
+    background:
+        /* sombra da esquerda (atras do texto) */
+        linear-gradient(77deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0) 70%),
+        /* sombra de baixo (junta o banner com as fileiras) */
+        linear-gradient(0deg, var(--cor-fundo) 0%, rgba(20, 20, 20, 0.6) 14%, rgba(20, 20, 20, 0) 30%);
+}
+
+/* Bloco de texto: titulo, descricao e botoes */
+.destaque-conteudo {
+    position: absolute;
+    left: var(--margem-lateral);
+    bottom: 32%;
+    width: 38%;
+    z-index: 2;
+}
+
+.destaque-titulo {
+    font-size: clamp(2.6rem, 5.6vw, 6.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0.4rem 0 1.2rem;
+    text-shadow: 2px 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.destaque-descricao {
+    font-size: clamp(0.95rem, 1.25vw, 1.4rem);
+    line-height: 1.35;
+    margin-bottom: 1.4rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.45);
+    max-height: 8em;
+    transition: opacity 0.8s, max-height 0.8s, margin 0.8s;
+}
+
+.destaque-titulo {
+    transform-origin: left bottom;
+    transition: transform 0.8s;
+}
+
+/* Depois de 7 segundos de trailer, o JavaScript coloca a classe "video-tocando": 
+a descricao some e o titulo diminui (igual à Netflix) */
+.video-tocando .destaque-descricao {
+    opacity: 0;
+    max-height: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+}
+
+.video-tocando .destaque-titulo {
+    transform: scale(0.75);
+}
+
+/* Passou o mouse no texto? Ele volta! */
+.video-tocando .destaque-conteudo:hover .destaque-descricao {
+    opacity: 1;
+    max-height: 8em;
+    margin-bottom: 1.4rem;
+}
+
+.video-tocando .destaque-conteudo:hover .destaque-titulo {
+    transform: scale(1);
+}
+
+/* lado direito do banner: botao do som + classificacao */
+.destaque-lateral {
+    position: absolute;
+    right: 0;
+    bottom: 32%;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Botao de som do trailer (O javascript liga e deliga) */
+.botao-som {
+    width: clamp(2.4rem, 3vw, 3.2rem);
+    height: clamp(2.4rem, 3vw, 3.2rem);
+    background: transparent;
+}
+
+/* Classificacao indicativa no canto direito do banner */
+.destaque-classificacao {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 3.5vw 0.45rem 0.8rem;
+    background: rgba(51, 51, 51, 0.6);
+    border-left: 3px solid #dcdcdc;
+    font-size: clamp(0.8rem, 1vw, 1.1rem);
+}
+
+
+/* ======================================================
+    5. BOTÕES
+   ====================================================== */
+.botoes {
+    display: flex;
+    flex-wrap: wrap;        /* se nao couber, quebra para a linha de baixo */
+    align-items: center;
+    gap: 0.7rem;
+}
+
+/* botao base: todos os botoes grandes usam esta classe */
+.botao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1.7rem 0.55rem 1.3rem;
+    border: none;
+    border-radius: var(--arredondado);
+    font-family: inherit;
+    font-size: clamp(0.95rem, 1.2vw, 1.3rem);
+    font-weight: 700;
+    cursor: pointer;      /* cursor de "maozinha" */
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botao .material-symbols-outlined {
+    font-size: 1.7em;
+    font-variation-settings: "FILL" 1;
+}
+
+/* :active = no momento do clique (o botao "afunda") */
+.botao:active {
+    transform: scale(0.97);
+}
+
+/* Botao branco: "Assistir" */
+.botao-branco {
+    background-color: var(--cor-texto);
+    color: #000;
+}
+
+.botao-branco:hover {
+    background-color: rgba(255, 255, 255, 0.75);
+}
+
+/* Botao cinza tranparente: "Mais informações" */
+.botao-cinza {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: var(--cor-texto);
+}
+
+.botao-cinza:hover {
+    background-color: rgba(109, 109, 110, 0.45);
+}
+
+/* Botao redondo com contorno (Minha lista, gostei...) */
+.botao-redondo {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    background: rgba(42, 42, 42, 0.6);
+    color: var(--cor-texto);
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+}
+
+.botao-redondo:hover {
+    border-color: var(--cor-texto);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.botao-redondo .material-symbols-outlined {
+    font-size: 1.45rem;
+}
+
+/* Versao branca (0 "play" dos cards) */
+.botao-redondo-branco {
+    background: var(--cor-texto);
+    border-color: var(--cor-texto);
+    color: #000;
+}
+
+.botao-redondo-branco:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+/* ----- Botoes que ligam e lesligam (sem JavaScript!) -----
+Truque: um <input type="checkbox"> invisivel + um <label>.
+Clicar no label marca/desmarca 0 checkbox, e o CSS musa o
+visual usando :checked (marcado). */
+.liga-desliga {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.icone-ligado {
+    display: none;
+}
+
+/* O sinal "+" vira um sinal de "certo" quando marcado */
+.liga-desliga:checked + .botao-redondo .icone-desligado {
+    display: none;
+}
+
+.liga-desliga:checked + .botao-redondo .icone-ligado {
+    display: inline;
+}
+
+.liga-desliga:checked + .botao-redondo {
+    border-color: var(--cor-texto);
+    background-color: rgba(255, 255, 255, 0.15);
+    animation: pulinho 0.35s;
+}
+
+/* O Joinha fica "pintado" quando marcado */
+.liga-desliga:checked + .botao-redondo .icone-gostei {
+    font-variation-settings: "FILL" 1;
+}
+
+/* Contorno quando o botao é escolhido pelo teclado (TAB) */
+.liga-desliga:focus-visible + .botao-redondo {
+    outline: 2px solid var(--cor-texto);
+    outline-offset: 3px;
+}
+
+@keyframes pulinho {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+/* ===========================================================
+6. SELOS E ETIQUETAS
+   =========================================================== */
+
+/* Selo "F SERIE" / "F FILME" em cima dos titulos.
+   Troque a letra no HTML pela inicial da SUA plataforma! */
+   .selo {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: clamp(0.75rem, 1vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    color: #dcdcdc;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.6);
+   }
+
+   .selo-letra {
+    font-size: 2em;
+    font-weight: 900;
+    letter-spacing: 0;
+    color: var(--cor-principal);
+    line-height: 1;
+   }
+
+/* Linha "TOP 10 - top 1 em series hoje!" */
+.ranking {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    font-size: clamp(1rem, 1.5vw, 1.7rem);
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* O quadradinho vermelho "TOP 10" */
+.selo-top10 {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 1.75em;
+    height: 1.75em;
+    background: var(--cor-principal);
+    border-radius: 2px;
+    font-size: 1em;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-shadow: none;
+}
+
+.selo-top10 small {
+    font-size: 0.32em;
+    letter-spacing: 0.05em;
+}
+
+.selo-top10 b {
+    font-size: 0.6em;
+}
+
+/* Classificacao indicativa do Brasil (cores oficiais) */
+.classificacao {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75em;
+    height: 1.75em;
+    padding: 0 0.2em;
+    border-radius: 3px;
+    font-size: 0.85em;
+    font-weight: 800;
+    line-height: 1;
+    color: #fff;
+}
+
+.classificacao-L { background: #0c9447; }     /* Livre: verde */
+.classificacao-10 { background: #0f7dc2;}     /* 10 anos: azul */
+.classificacao-12 { background: #f8c411; color: #000; }     /* 12 anos: amarelo */
+.classificacao-14 { background: #e67824; }     /* 14 anos: laranja */
+.classificacao-16 { background: #db2827; }     /* 16 anos: vermelho */
+.classificacao-18 { background: #000; border: 1px solid #666; }    /* 18: preto */
+
+/* "98% relevante" em verde */
+.relevancia {
+    color: var(--cor-relevancia);
+    font-weight: 700;
+}
+
+/* Selozinho "HD" com contorno */
+.selo-hd {
+    display: inline-block;
+    padding: 0 0.4em;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 3px;
+    font-size: 0.72em;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+/* =====================================
+ 7. FILEIRAS DE FILMES (OS CARROSSÉIS) 
+  ====================================== */
+
+  /* O Catálogo "sobe" um pouco por cima do fim do banner,
+  igual à Netflix */
+  .catalogo {
+    position: relative;
+    z-index: 3;
+    margin-top: -7vw;
+}
+
+/* Na página de detalhes não existe banner,
+então nada de subir */
+.catalogo-simples {
+    margin-top: 0;
+}
+
+.fileira {
+    position: relative;
+    margin-bottom: 2.8vw;
+    anchor-scope: --fileira;  /* cada fileira tem 
+    as suas proprias setinhas */
+    scroll-margin-top: calc(var(--altura-cabecalho) + 10px); /* para os links do menu */
+}
+.fileira-titulo {
+    margin: 0 var(--margem-lateral) 0.35rem;
+    font-size: clamp(1rem, 1.45vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--cor-texto-suave);
+    /* fica "por cima" da esteira de cards,
+    para o "Ver tudo" poder ser clicado */
+    position: relative;
+    z-index: 2;
+}
+
+/* A "esteira" de cards que rola para o lado */
+.fileira-cards {
+    display: flex;          /* cards um do lado do outro */
+    gap: var(--espaco-cards);
+    overflow-x: auto;       /* rolagem para os lados */
+    overflow-y: hidden;
+    /* espaco extra em cima e embaixo para o card poder crescer */
+    padding: 1.6vw var(--margem-lateral);
+    margin: -1.6vw 0;
+    scroll-snap-type: x mandatory; /* a rolagem "encaixa" nos cards */
+    scroll-padding: 0 var(--margem-lateral);
+    scroll-behavior: smooth;
+    anchor-name: --fileira;  /* nome usado pelas setinhas (logo abaixo) */
+    /* Barra de rolagem fininha que so aparece
+    com o mouse em cima */
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.fileira-cards:hover {
+    scrollbar-color: #555 transparent;
+}
+
+/* ----- SETINHAS DO CARROSSEL (so com CSS) -----
+Recurso moderno: o navegador cria os botoes de "anterior"
+e "proximo" sozinho. Funciona no chrome e no Edge atualizados.
+Em navegadores mais antigos, use a barrinha de rolagem ou
+segure SHIFT e gire a rodinha do mouse */
+@supports selector(::scroll-button(*)) {
+    .fileira-cards {
+        scrollbar-width: none; /* com setinhas, escondendo a barra */
+    }
+
+    /* Configuracao das DUAS settings */
+    .fileira-cards::scroll-button(*) {
+        position: absolute;
+        position-anchor: --fileira;    /* gruda na esteira de cards */
+        top: calc(anchor(top) + 1.6vw);
+        bottom: calc(anchor(bottom) + 1.6vw);
+        width: var(--margem-lateral);
+        z-index: 10;
+        border: none;
+        background: rgba(20, 20, 20, 0.55);
+        color: var(--cor-texto);
+        font-family: "Material Symbols Outlined";
+        font-size: clamp(1.5rem, 2.8vw, 3rem);
+        cursor: pointer;
+        overflow: hidden;
+        opacity: 0;              /* escondidas até passar o mouse */
+        transition: opacity 0.3s, background-color 0.3s;
+    }
+
+    /* Setinha da esquerda: o texto antes da barra é o ícone,
+    o texto depois da barra é lido por leitores de tela */
+    .fileira-cards::scroll-button(left) {
+        content: "chevron_left" / "Anterior";
+        left: anchor(left);
+        border-radius: 0 var(--arredondado) var(--arredondado) 0;
+    }
+
+    /* Setinha da direita */
+    .fileira-cards::scroll-button(right) {
+        content: "chevron_right" / "Próximo";
+        right: anchor(right);
+        border-radius: var(--arredondado) 0 0 var(--arredondado);
+    }
+
+    /* Mouse em cima da fileira = mostra as setinhas */
+    .fileira:hover .fileira-cards::scroll-button(*) {
+        opacity: 1;
+    }
+    .fileira-cards::scroll-button(*):hover {
+        background: rgba(20, 20, 20, 0.8);
+        font-size: clamp(1.8rem, 3.4vw, 3.6rem);
+    }
+
+    /* No comeco/fim da fileira a setinha fica
+    desativada: escondemos */
+    .fileira .fileira-cards::scroll-button(*):disabled {
+        opacity: 0;
+        cursor: default;
+    }
+}
+
+/* Fileira com cards GRANDES (usada em "series originais").
+Mudamos só as variaveis e o resto se ajusta sozinho! */
+.fileira-grande {
+    --cards-por-fileira: 3;
+    --zoom-card: 1.05;
+}
+
+
+/* =======================================================
+   8. CARDS (AS CAPINHAS DOS FILMES E SERIES)
+   ======================================================= */
+   .card {
+    position: relative;
+    /* Largura do card = (espaco total - espacos entre cards / quantidade */
+    flex: 0 0 calc((100% - (var(--cards-por-fileira) - 1) * var(--espaco-cards)) / var(--cards-por-fileira));
+    aspect-ratio: 16 / 9;    /* formato retangular de video */
+    border-radius: var(--arredondado);
+    overflow: hidden;
+    background: var(--cor-fundo-card);
+    scroll-snap-align: start;
+    /* transition = animacao suave. O ultimo valor (0.15s) é
+    um pequeno atraso, igual ao da Netflix */
+    transition: transform 0.3s ease 0.15s, box-shadow 0.3s ease 0.15s;
+   }
+
+   /* O link cobre o card inteiro: clicar na imagem abre a pagina do filme */
+   .card-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+   }
+
+   .card-link:focus-visible {
+    outline: none;   /* o contorno fica no card inteiro (logo abaixo) */
+   }
+
+   .card-imagem {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   }
+
+   /* :hover = mouse em cima / :focus-within = 
+   algo dentro foi escolhido com TAB */
+   .card:hover,
+   .card:focus-within {
+    transform: scale(var(--zoom-card));
+    z-index: 5;        /* fica na frente dos vizinhos */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+   }
+
+   .card:focus-within {
+    box-shadow: 0 0 0 2px var(--cor-texto), 0 6px 18px rgba(0, 0, 0 ,0.75);
+   }
+
+   /* Nome escrito por cima da imagem.
+   Uso quando a imagem NÃO tiver o nome do filme desenhado nela. */
+   .card-nome {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    bottom: 9%;
+    font-size: clamp(0.85rem, 1.25vw, 1.4rem);
+    font-weight: 900;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    transition: opacity 0.3s 0.15s;
+   }
+
+   .fileira-grande .card-nome {
+    font-size: clamp(1.2rem, 2.5vw, 2.6rem);
+   }
+
+   /* Se o card tiver etiqueta, o nome sobe um pouco para nao
+   ficar por baixo dela. :has() = "que tem dentro dele" */
+   .card:has(.card-etiqueta) .card-nome {
+    bottom: 26%;
+   }
+
+   /* Etiqueta vermelha "novos episódios" / "novidade" */
+   .card-etiqueta {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    padding: 0.25em 0.7em;
+    border-radius: 3px 3px 0 0;
+    background: var(--cor-principal);
+    font-size: clamp(0.6rem, 0.75vw, 0.85rem);
+    font-weight: 700;
+    white-space: nowrap;
+    transition: opacity 0.3s 0.15s;
+   }
+
+   /* Quadradinhos "TOP 10" no canto do card */
+   .card .selo-top10 {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-size: clamp(0.9rem, 1.35vw, 1.6rem);
+    border-radius: 0 0 0 2px;
+   }
+
+   /* Painel de informacoes que aparece no mouse */
+   .card-info {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;  /* joga o conteudo para baixo */
+    gap: 0.35rem;
+    padding: 0.7rem;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.95)
+ 15%, rgba(0, 0, 0, 0.55) 55%, rgba(0, 0, 0, 0) 85%);
+ font-size: clamp(0.6rem, 0.72vw, 0.85rem);
+ pointer-events: none;   /* cliques "atravessam" o painel e chegam no link */
+ opacity: 0;
+ transform: translateY(10px);
+ transition: opacity 0.3s 0.15s, transform 0.3s 0.15s;
+}
+
+.card:hover .card-info,
+.card:focus-within .card-info {
+    opacity: 1;     /* aparece! */
+    transform: translateY(0);
+}
+
+/* Quando o pianel aparece, escondemos o nome e a etiqueta */
+.card:hover .card-nome,
+.card:hover .card-etiqueta,
+.card:focus-within .card-nome,
+.card:focus-within .card-etiqueta {
+    opacity: 0;
+}
+
+.card-botoes {
+    display: flex;
+    gap: 0.35rem;
+    pointer-events: none;    /* so da para clicar quando o painel aparece */
+}
+.card:hover .card-botoes,
+.card:focus-within .card-botoes {
+    pointer-events: auto;
+}
+
+/* A setinha "mais informaçoes" fica na direita */
+.botao-mais {
+    margin-left: auto;
+}
+
+/* Botao + quando o titulo ja esta na Minha lista (vira um "certo") */
+.botao-lista.ativo {
+    border-color: var(--cor-texto);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+/* Joinha pintado quando voce marvou "Gostei" */
+.botao-gostei.ativo .material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+}
+
+.card-botoes .botao-redondo {
+    width: 2.3em;
+    height: 2.3em;
+    border-width: 1.5px;
+}
+
+.card-botoes .material-symbols-outlined {
+    font-size: 1.35em;
+}
+
+.card-dados {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45em;
+    color: var(--cor-texto-suave);
+}
+
+.card-generos {
+    color: var(--cor-texto);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* "..." se o texto nao couber */
+}
+
+.fileira-grande .card-info {
+    font-size: clamp(0.75rem, 1vw, 1.05rem);
+    padding: 1.1rem;
+}
+
+/* ----- Barrinha vermelha de "continuar assistindo" ----- */
+.progresso {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: 8%;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 255, 255, 0.35);
+    overflow: hidden;
+    transition: opacity 0.3s 0.15s;
+}
+
+.card:hover .progresso,
+.card:focus-within .progresso {
+    opacity: 0;
+}
+
+.progresso-preenchido {
+    display: block;
+    height: 100%;
+    background: var(--cor-principal);
+}
+
+/* quanto do filme ja foi assistido (troque a classe no HTML) */
+.progresso-15 { width: 15%; }
+.progresso-30 { width: 30%; }
+.progresso-50 { width: 50%; }
+.progresso-70 { width: 70%; }
+.progresso-90 { width: 90%; }
+
+
+/* =============================================
+9. TOP 20 (NUMEROS GIGANTES AO LADO DAS CAPAS)
+=============================================== */
+.card-top10 {
+    flex: 0 0 calc((100% - (var(--top10-por-fileira) - 1) * var(--espaco-cards)) / 
+    var(--top10-por-fileira));
+    display: flex;
+    align-items: center;
+    scroll-snap-align: start;
+    container-type: inline-size; /* permite medidas "cqw" (1% da largura do item) */
+}
+
+/* O numero gigante: escuro por dentro, com contorno cinza */
+.top10-numero {
+    flex: 0 0 42cqw;
+    text-align: right;
+    font-size: 50cqw;
+    font-weight: 900;
+    line-height: 0.75;
+    letter-spacing: -0.12em;
+    color: var(--cor-fundo);   /* "por dentro" */
+    -webkit-text-stroke: max(2px, 0.9cqw) #595959; /* contorno */
+    margin-right: -3cqw;
+    user-select: none;
+}
+.card-top10-imagem {
+    position: relative;
+    flex: 0 0 61cqw;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--arredondado);
+    overflow: hidden;
+    background: var(--cor-fundo-card);
+    transition: transform 0.3s ease 0.15s, box-shadow 0.3s ease 0.15s;
+}
+
+.card-top10-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-top10:hover .card-top10-imagem,
+.card-top10:focus-visible .card-top10-imagem {
+    transform: scale(1.1);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+}
+
+.card-top10:hover .top10-numero {
+    -webkit-text-stroke-color: #8c8c8c;
+}
+
+.card-top10 .card-nome {
+    font-size: clamp(0.7rem, 0.95vw, 1.1rem);
+}
+
+/* ===================================================
+   10. PAGINA DE DETALHES (detalhe-nome-do0filme.html)
+   ================================================= */
+   /* Topo com a imagem grande à direita */
+   .detalhe-topo {
+    position: relative;
+    min-height: min(52vw, 92vh);
+    display: flex;
+    align-items: flex-end;  /* texto la embaixo */
+    padding: calc(var(--altura-cabecalho) + 2rem) var(--margem-lateral) 4vw;
+    overflow: hidden;
+   }
+
+   .detalhe-fundo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 74%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+   }
+
+   /* Degradê: escuro na esquerda (onde esta o texto) e embaixo */
+   .detalhe-sombra {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg, var(--cor-fundo) 26%, rgba(20, 20, 20, 0.85) 38%, rgba(20, 20, 20, 0) 70%),
+        linear-gradient(0deg, var(--cor-fundo) 0%, rgba(20, 20, 20, 0) 32%);
+   }
+
+   .detalhe-conteudo {
+    position: relative;   /* "relative" + z-index = fica na frente da sombra */
+    z-index: 2;
+    max-width: 44%;
+   }
+
+.detalhe-titulo {
+    font-size: clamp(2.4rem, 4.8vw, 5.5rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    margin: 0.5rem 0 0.4rem;
+    text-shadow: 2px 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.detalhe-titulo-original {
+    color: var(--cor-texto-apagado);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+}
+
+/* Linha: 98% relevante / 2016 / 16 / 5 temporadas / HD */
+.detalhe-dados {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 1rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.15rem);
+    color: var(--cor-texto-suave);
+}
+
+.detalhe-sinopse {
+    font-size: clamp(1rem, 1.2vw, 1.25rem);
+    line-height: 1.5;
+    margin-bottom: 1.6rem;
+    color: var(--cor-texto-suave);
+}
+
+/* Botoes redondos um pouco maiores no topo da pagina */
+.detalhe-conteudo .botao-redondo {
+    width: clamp(2.6rem, 3vw, 3.2rem);
+    height: clamp(2.6rem, 3vw, 3.2rem);
+}
+
+/* Corpo: trailer na esquerda e informações na direita */
+.detalhe-corpo {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); /* 2 partes + 1 parte */
+    gap: 3vw;
+    padding: 1vw var(--margem-lateral) 0;
+    align-items: start;
+}
+
+.detalhe-trailer {
+    scroll-margin-top: calc(var(--altura-cabecalho) + 16px); /* para o link #trailer */
+}
+
+/* Caixa do video: mantém o formato 16:9 em qualquer tela */
+.player {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+}
+
+.player iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.dica-trailer {
+    margin-top: 0.6rem;
+    font-size: 0.85rem;
+    color: var(--cor-texto-apagado);
+}
+
+.dica-trailer a {
+    text-decoration: underline;
+}
+
+/* Coluna de informacoes (Elenco, generos...) */
+.detalhe-lateral {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    /* empurra para baixo, alinhando com o topo do video */
+    padding-top: calc(clamp(1.25rem, 1.8vw, 1.9rem) * 1.4 + 1rem);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.rotulo {
+    color: #777;    /* cinza, igual à Netflix */
+}
+
+.detalhe-lateral a:hover,
+.sobre a:hover {
+    text-decoration: underline;
+}
+
+/* Caixinha "Onde Assistir" com o link de verdade */
+.onde-assistir {
+    margin-top: 0.4rem;
+    padding: 1rem;
+    border-radius: 6px;
+    background: var(--cor-fundo-claro);
+}
+
+.onde-assistir p {
+    margin-bottom: 0.7rem;
+    color: var(--cor-texto-suave);
+}
+
+.onde-assistir p {
+    font-size: 0.95rem;
+}
+
+/* Secoes da pagina de detalhes (episodios, semelhantes, sobre) */
+.secao {
+    padding: 3vw var(--margem-lateral) 0;
+    scroll-margin-top: calc(var(--altura-cabecalho) + 10px);
+}
+
+.secao-titulo {
+    font-size: clamp(1.25rem, 1.8vw, 1.9rem);
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.secao-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.secao-cabecalho .secao-titulo {
+    margin-bottom: 0;
+}
+
+/* Selo "Temporada 1" */
+.temporada {
+    padding: 0.45rem 1rem;
+    border: 1px solid #4d4d4d;
+    border-radius: var(--arredondado);
+    background: #242424;
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+
+/* ==============================================================
+   11. EPISÓDIOS 
+   ============================================================== */
+   .episodios {
+    list-style: none;   /* tira os numeros automaticos da lista */
+    border-top: 1px solid var(--cor-borda);
+   }
+
+   .episodio {
+    display: grid;
+    /* 3 colunas: numero / imagem / texto */
+    grid-template-columns: 3rem minmax(120px, 11rem) 1fr;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.4rem 1.5rem;
+    border-bottom: 1px solid var(--cor-borda);
+    border-radius: var(--arredondado);
+    transition: background-color 0.2s;
+   }
+
+   /* O primeiro episodio fica destacado, como na Netflix */
+   .episodios li:first-child .episodio,
+   .episodio:hover {
+    background-color: #333;
+   }
+
+   .episodio-numero {
+    font-size: 1.6rem;
+    color: #d2d2d2;
+    text-align: center;
+   }
+
+   .episodio-imagem {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--arredondado);
+    overflow: hidden;
+   }
+
+   .episodio-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   }
+
+   /* Botao de play que aparece no mouse */
+   .episodio-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;       /* centraliza no meio da imagem */
+    width: 2.6rem;
+    height: 2.6rem;
+    display: grid;
+    place-items: center;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: rgba(30, 30, 30, 0.55);
+    opacity: 0;
+    transition: opacity 0.25s;
+   }
+
+   .episodio:hover .episodio-play {
+    opacity: 1;
+   }
+
+   .episodio-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.4rem;
+   }
+
+   .episodio-titulo {
+    font-size: 1rem;
+    font-weight: 700;
+   }
+
+   .episodio-duracao {
+    flex-shrink: 0;
+    font-weight: 500;
+   }
+
+   .episodio-descricao {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    color: #d2d2d2;
+   }
+
+
+/* ================================================================
+   12. TITULOS SEMELHANTES E "SOBRE"
+   ================================================================ */
+
+   /* Grade (grid) que se ajusta sozinha ao tamanho da tela */
+   .semelhantes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+   }
+   .semelhante {
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--arredondado);
+    overflow: hidden;
+    background: var(--cor-fundo-claro);
+    transition: transform 0.25s, background-color 0.25s;
+   }
+
+   .semelhante:hover {
+    transform: translateY(-4px); /* sobe um pouquinho */
+    background: #3a3a3a;
+   }
+
+   .semelhante-imagem {
+    position: relative;
+    aspect-ratio: 16 / 9;
+   }
+
+   .semelhante-imagem img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+   }
+
+   .semelhante-imagem .card-nome {
+    font-size: 1.1rem;
+   }
+
+   .semelhante-duracao {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.6rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+   }
+
+   .semelhante-corpo {
+    padding: 1rem;
+   }
+
+   .semelhante-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.6rem;
+   }
+
+   .semelhante-dados {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.9rem;
+}
+
+.semelhante-nome {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.semelhante-descricao {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #d2d2d2;
+}
+
+/* "Sobre o filme" */
+.sobre {
+    padding-bottom: 1rem;
+}
+
+.sobre p {
+    margin-bottom: 0.55rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--cor-texto-suave);
+}
+
+/* ==========================================================================
+   13. RODAPÉ
+   ========================================================================== */
+.rodape {
+  max-width: 1000px;
+  margin: 5rem auto 0;
+  padding: 0 var(--margem-lateral) 2.5rem;
+  color: #808080;
+  font-size: 0.82rem;
+}
+
+.rodape-links {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* 4 colunas iguais */
+  gap: 0.9rem 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.rodape-links a:hover {
+  text-decoration: underline;
+}
+
+/* "Código do serviço": usa <details>, que abre e fecha sozinho! */
+.codigo-servico {
+  margin-bottom: 1.2rem;
+}
+
+.codigo-servico summary {
+  display: inline-block;
+  padding: 0.5em;
+  border: 1px solid #808080;
+  cursor: pointer;
+  list-style: none;          /* tira a setinha padrão */
+  transition: color 0.2s;
+}
+
+
+.codigo-servico summary::-webkit-details-marker {
+    display: none;
+}
+
+.codigo-servico summary:hover {
+    color: var(--cor-texto);
+}
+
+.codigo-servico[open] summary {
+    border-color: transparent;
+    color: var(--cor-texto);
+    font-weight: 700;
+}
+
+.rodape-aviso {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.5;
+}
+
+.rodape-aviso a {
+    text-decoration: underline;
+}
+
+
+/* ============================================================
+   14. TELA "QUEM ESTÁ ASSISTINDO?" (só na página inicial)
+
+   Começa escondida. O JavaScript coloca a classe "mostrar-perfis" na
+   tag <html> quando ela deve aparecer.
+   ============================================================ */
+.perfis {
+    position: fixed;        /* cobre a tela inteira */
+    inset: 0;
+    z-index: 200;           /* na frente de tudo, até do cabeçalho */
+    display: none;          /* escondida */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem var(--margem-lateral);
+    background: var(--cor-fundo);
+    transition: opacity 0.6s, transform 0.6s;
+}
+
+.mostrar-perfis .perfis {
+  display: flex;          /* aparece! */
+}
+
+/* Enquanto a tela de perfis aparece, a página de trás não rola */
+.mostrar-perfis body {
+  overflow: hidden;
+}
+
+.perfis-logo {
+  position: absolute;
+  top: 22px;
+  left: var(--margem-lateral);
+  height: clamp(22px, 2.3vw, 34px);
+  width: auto;
+}
+
+.perfis-conteudo {
+  text-align: center;
+  animation: aparecer 0.5s ease;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+.perfis-titulo {
+  font-size: clamp(1.8rem, 3.5vw, 3.5rem);
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+.perfis-lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2vw;
+}
+
+/* Cada perfil é um botão com a foto e o nome */
+.perfil-opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  border: none;
+  background: none;
+  color: var(--cor-texto-apagado);
+  font-family: inherit;
+  font-size: clamp(0.95rem, 1.3vw, 1.3rem);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.perfil-opcao img {
+  width: clamp(84px, 10vw, 190px);
+  aspect-ratio: 1 / 1;
+  border-radius: var(--arredondado);
+  outline: 3px solid transparent;
+  transition: outline-color 0.2s;
+}
+
+.perfil-opcao:hover,
+.perfil-opcao:focus-visible {
+  color: var(--cor-texto);
+  outline: none;
+}
+
+.perfil-opcao:hover img,
+.perfil-opcao:focus-visible img {
+  outline-color: var(--cor-texto); /* bordinha branca na foto */
+}
+
+.perfis-dica {
+  margin-top: 3rem;
+  color: #666;
+  font-size: 0.85rem;
+}
+
+/* Animação de saída depois de escolher o perfil */
+.perfis.saindo {
+  opacity: 0;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+
+/* ----- Site aberto com dois cliques (sem o Live Server) -----
+   O YouTube não deixa os trailers tocarem assim, então escondemos o
+   vídeo quebrado e mostramos um aviso (criado pelo JavaScript). */
+.aberto-sem-servidor .video-fundo,
+.aberto-sem-servidor .botao-som,
+.aberto-sem-servidor .player iframe {
+  display: none;
+}
+
+.aberto-sem-servidor .player {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-apagado);
+}
+
+.aberto-sem-servidor .player::after {
+  content: "Abra o site pelo Live Server para assistir ao trailer aqui.";
+}
+
+.aviso-servidor {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translateX(-50%);
+    z-index: 150;
+    width: min(92vw, 620px);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.9rem 1rem;
+    border-radius: 6px;
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-size: 0.9rem;
+    line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.aviso-servidor strong {
+    display: block;
+}
+
+.aviso-servidor button {
+    margin-left: auto;
+    border: none;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+}
+
+/* ======================================================
+   15. BUSCA, CATEGORIAS, "VER TUDO" E AVISOS
+   ====================================================== */
+/* ----- Resultados da busca -----
+   Ficam escondidos. Quando você digita, o JavaScript coloca a classe
+   "buscando" no <html>: o banner e as fileiras somem e os resultados aparecem. */
+.resultados {
+  display: none;
+  min-height: 100vh;
+  padding: calc(var(--altura-cabecalho) + 3rem) var(--margem-lateral) 2rem;
+}
+
+.buscando .resultados {
+  display: block;
+}
+
+.buscando .destaque,
+.buscando .catalogo {
+  display: none;
+}
+
+/* Durante a busca, a caixinha da lupa fica aberta */
+.buscando .busca {
+  background-color: rgba(0, 0, 0, 0.75);
+  border-color: var(--cor-texto);
+}
+
+.buscando .busca-campo {
+  width: 13rem;
+  padding-left: 0.5rem;
+}
+
+.resultados-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.resultados-titulo {
+    font-size: clamp(1.1rem, 1.6vw, 1.6rem);
+    font-weight: 500;
+    color: var(--cor-texto-apagado);
+}
+
+.resultados-limpar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.45rem 0.9rem;
+    border: 1px solid #555;
+    border-radius: var(--arredondado);
+    background: transparent;
+    color: var(--cor-texto-suave);
+    font-family: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.resultados-limpar:hover {
+    border-color: var(--cor-texto);
+    color: var(--cor-texto);
+}
+
+/* Grade de resultados: mesma quantidade de cards por linha das fileiras */
+.resultados-grade {
+    display: grid;
+    grid-template-columns: repeat(var(--cards-por-fileira), minmax(0, 1fr));
+    gap: 3.5vw var(--espaco-cards);
+}
+
+.resultados-grade .card {
+    flex: none;
+    width: auto;
+}
+
+/* Mensagem de "nada encontrado" */
+.resultados-vazio {
+  display: none;
+  max-width: 560px;
+  margin: 4rem auto;
+  color: var(--cor-texto-suave);
+  line-height: 1.6;
+}
+
+.sem-resultados .resultados-vazio {
+  display: block;
+}
+
+.resultados-vazio p:first-child {
+  font-size: 1.15rem;
+  margin-bottom: 1rem;
+}
+
+.resultados-vazio ul {
+  padding-left: 1.4rem;
+}
+
+.resultados-vazio a {
+  color: var(--cor-texto);
+  text-decoration: underline;
+}
+
+/* ----- Categorias (blocos coloridos) ----- */
+.categoria {
+  position: relative;
+  flex: 0 0 calc((100% - (var(--cards-por-fileira) - 1) * var(--espaco-cards)) / var(--cards-por-fileira));
+  aspect-ratio: 16 / 8;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.9rem 1rem;
+  border-radius: 6px;
+  overflow: hidden;
+  scroll-snap-align: start;
+    font-weight: 800;
+    font-size: clamp(0.95rem, 1.25vw, 1.4rem);
+    transition: transform 0.25s, filter 0.25s;
+}
+
+.categoria .material-symbols-outlined {
+    font-size: 2.2em;
+    opacity: 0.9;
+}
+
+/* Ícone gigante e transparente no fundo, para dar um charme */
+.categoria::after {
+    content: "";
+    position: absolute;
+    right: -20%;
+    bottom: -45%;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.categoria:hover,
+.categoria:focus-visible {
+    transform: scale(1.05);
+    filter: brightness(1.15);
+}
+
+/* Uma cor (degradê) para cada categoria. Crie as suas! */
+.categoria-vermelho { background: linear-gradient(135deg, #e50914, #6d0a10); }
+.categoria-roxo     { background: linear-gradient(135deg, #7b2ff7, #2c0b5e); }
+.categoria-azul     { background: linear-gradient(135deg, #1f80e0, #0b2d5c); }
+.categoria-ciano    { background: linear-gradient(135deg, #00b4c6, #04454f); }
+.categoria-cinza    { background: linear-gradient(135deg, #5d5d5d, #1c1c1c); }
+.categoria-laranja  { background: linear-gradient(135deg, #f37b1d, #6b2c05); }
+.categoria-amarelo  { background: linear-gradient(135deg, #e6b91e, #6e5306); }
+.categoria-verde    { background: linear-gradient(135deg, #2bb24c, #0b4a1b); }
+
+/* ----- Botão "Ver tudo" ao lado do título da fileira ----- */
+.ver-tudo {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 0.8rem;
+    border: none;
+    background: none;
+    color: #54b9c5;        /* o azulzinho do "Explorar tudo" da Netflix */
+    font-family: inherit;
+    font-size: 0.6em;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(-8px);
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.ver-tudo .material-symbols-outlined {
+    font-size: 1.4em;
+}
+
+/* Aparece quando o mouse está na fileira (ou quando ela está aberta) */
+.fileira:hover .ver-tudo,
+.ver-tudo:focus-visible,
+.expandida .ver-tudo {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Em telas de toque (sem mouse), o "Ver tudo" fica sempre visível */
+@media (hover: none) {
+    .ver-tudo {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Fileira aberta em grade (depois de clicar em "Ver tudo") */
+.fileira.expandida .fileira-cards {
+  flex-wrap: wrap;        /* os cards quebram em várias linhas */
+  overflow: visible;
+  row-gap: 2.5vw;
+  scroll-snap-type: none;
+}
+
+.fileira.expandida .seta-fileira {
+  display: none;
+}
+
+@supports selector(::scroll-button(*)) {
+  .fileira.expandida .fileira-cards::scroll-button(*) {
+    display: none;
+  }
+}
+
+/* ----- Mensagem de "Minha lista" vazia ----- */
+.fileira-vazia {
+  display: none;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.5rem var(--margem-lateral) 0;
+  padding: 1.2rem;
+  border: 1px dashed #4d4d4d;
+  border-radius: 6px;
+  color: var(--cor-texto-apagado);
+}
+
+.fileira.vazia .fileira-vazia {
+  display: flex;
+}
+
+.fileira.vazia .fileira-cards,
+.fileira.vazia .ver-tudo {
+  display: none;
+}
+
+/* ----- Setinhas feitas pelo JavaScript (navegadores sem as do CSS) ----- */
+.seta-fileira {
+    position: absolute;
+    /* começa logo abaixo do título da fileira */
+    top: calc(clamp(1rem, 1.45vw, 1.65rem) * 1.3 + 0.35rem);
+    bottom: 0;
+    z-index: 10;
+    width: var(--margem-lateral);
+    border: none;
+    background: rgba(20, 20, 20, 0.55);
+    color: var(--cor-texto);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.3s, background-color 0.3s;
+}
+
+.seta-fileira .material-symbols-outlined {
+    font-size: clamp(1.5rem, 2.8vw, 3rem);
+}
+
+.seta-anterior {
+    left: 0;
+    border-radius: 0 var(--arredondado) var(--arredondado) 0;
+}
+
+.seta-proximo {
+    right: 0;
+    border-radius: var(--arredondado) 0 0 var(--arredondado);
+}
+
+.fileira:hover .seta-fileira {
+    opacity: 1;
+}
+
+.seta-fileira:hover {
+    background: rgba(20, 20, 20, 0.8);
+}
+
+.fileira .seta-fileira:disabled {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----- Aviso rápido (ex: "Adicionado à Minha lista") ----- */
+.aviso-rapido {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 160;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.2rem;
+    border-radius: 999px;
+    background: var(--cor-texto);
+    color: var(--cor-fundo);
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    /* escondido embaixo da tela */
+    opacity: 0;
+    transform: translate(-50%, 20px);
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+}
+
+.aviso-rapido.visivel {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+.aviso-rapido .material-symbols-outlined {
+    color: var(--cor-relevancia);
+}
+
+/* ==========================================================================
+   16. BARRA DE NAVEGAÇÃO DO CELULAR
+   Escondida no computador; aparece no celular (veja a parte 17).
+   ========================================================================== */
+.navegacao-celular {
+  display: none;
+}
+
+
+/* ==========================================================================
+   17. CELULAR E TABLET (responsivo)
+
+   @media = "se a tela tiver no máximo X pixels, use estas regras".
+   Assim o site se adapta a computadores, tablets e celulares.
+   ========================================================================== */
+
+/* Telas médias (notebooks menores) */
+@media (max-width: 1400px) {
+  :root {
+    --cards-por-fileira: 5;
+  }
+}
+
+/* Tablets na horizontal */
+@media (max-width: 1100px) {
+  :root {
+    --cards-por-fileira: 4;
+    --top10-por-fileira: 4;
+  }
+
+  .fileira-grande {
+    --cards-por-fileira: 2.5; /* mostra "meio card" para indicar que rola */
+  }
+}
+
+/* Tablets e celulares grandes */
+@media (max-width: 900px) {
+    :root {
+        --altura-cabecalho: 58px;
+    }
+
+    /* O menu vira um botão "Navegar" que abre uma lista */
+    .menu-botao {
+        display: flex;
+    }
+
+    .menu-links {
+        position: absolute;
+        top: calc(100% + 14px);
+        left: -40px;
+        width: 220px;
+        flex-direction: column;
+        gap: 0;
+        padding: 0.5rem 0;
+        background: rgba(0, 0, 0, 0.92);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-top: 2px solid var(--cor-texto);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.25s, visibility 0.25s;
+    }
+
+    .menu:hover .menu-links,
+    .menu:focus-within .menu-links {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-link {
+        padding: 0.8rem;
+        text-align: center;
+    }
+
+  .busca:focus-within .busca-campo {
+    width: 9rem;
+  }
+
+  .detalhe-corpo {
+    grid-template-columns: 1fr; /* uma coluna só */
+  }
+
+  .detalhe-lateral {
+    padding-top: 0;
+  }
+}
+
+/* Celulares e tablets na vertical */
+@media (max-width: 800px) {
+  :root {
+    --cards-por-fileira: 3;
+    --top10-por-fileira: 3;
+    --espaco-cards: 1.2vw;
+    --zoom-card: 1;          /* no celular o card não cresce */
+  }
+
+  .fileira-grande {
+    --cards-por-fileira: 1.6;
+  }
+
+  /* No celular não carregamos o trailer de fundo (economiza internet) */
+  .video-fundo {
+    display: none;
+  }
+
+  .destaque {
+    height: 78vh;
+    min-height: 520px;
+  }
+
+  .destaque-sombra {
+    background: linear-gradient(0deg, var(--cor-fundo) 8%, rgba(20, 20, 20, 0.55) 45%, rgba(20, 20, 20, 0.1) 75%);
+  }
+
+  .destaque-conteudo {
+    width: auto;
+    right: var(--margem-lateral);
+    bottom: 15%;
+  }
+
+  .destaque-descricao {
+    /* mostra só 3 linhas da descrição */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .destaque-lateral {
+    display: none; /* sem trailer no celular, sem botão de som */
+  }
+
+  .catalogo {
+    margin-top: 0;
+  }
+
+  .fileira {
+    margin-bottom: 6vw;
+  }
+
+  .card-info {
+    display: none;          /* no celular, toque no card abre a página */
+  }
+
+  /* No celular a gente arrasta com o dedo: sem setinhas */
+  .seta-fileira {
+    display: none;
+  }
+
+.categoria {
+    --cards-por-fileira: 2.6;
+    aspect-ratio: 16 / 9;
+}
+
+/* Barra de navegação fixa embaixo, igual aos aplicativos */
+.navegacao-celular {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 110;
+    display: flex;
+    justify-content: space-around;
+    padding: 0.45rem 0 calc(0.45rem + env(safe-area-inset-bottom));
+    background: rgba(18, 18, 18, 0.97);
+    border-top: 1px solid #2a2a2a;
+}
+
+.navegacao-celular a,
+.navegacao-celular label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    min-width: 56px;
+    font-size: 0.68rem;
+    color: var(--cor-texto-apagado);
+    cursor: pointer;
+}
+
+.navegacao-celular .ativo {
+    color: var(--cor-texto);
+}
+
+.navegacao-celular .ativo .material-symbols-outlined {
+    font-variation-settings: "FILL" 1;
+}
+
+/* Espaço no fim da página para a barra não cobrir o rodapé */
+body {
+    padding-bottom: 70px;
+}
+
+.aviso-rapido,
+.aviso-servidor {
+    bottom: 84px;
+}
+
+/* Com a barra de baixo, o menu "Navegar" do topo não é necessário */
+.menu {
+    display: none;
+}
+
+/* Busca no celular: abre uma barra que ocupa o topo da tela */
+.busca:focus-within,
+.buscando .busca {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 120;
+    height: var(--altura-cabecalho);
+    padding: 0 var(--margem-lateral);
+    background: #000;
+    border: none;
+    border-bottom: 1px solid #333;
+}
+
+.busca:focus-within .busca-campo,
+.buscando .busca-campo {
+    width: 100%;
+    font-size: 1rem;
+}
+
+.resultados {
+    padding-top: calc(var(--altura-cabecalho) + 1.5rem);
+}
+
+.resultados-grade {
+    --cards-por-fileira: 2;
+    row-gap: 1rem;
+}
+
+/* Página de detalhes: imagem em cima e texto embaixo */
+.detalhe-topo {
+    display: block;
+    min-height: 0;
+    padding: 0;
+}
+
+.detalhe-fundo {
+    position: relative;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+.detalhe-sombra {
+    bottom: auto;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(0deg, var(--cor-fundo) 2%, rgba(20, 20, 20, 0) 55%);
+}
+
+.detalhe-conteudo {
+    max-width: none;
+    margin-top: -12vw;
+    padding: 0 var(--margem-lateral) 6vw;
+}
+
+.episodio {
+    grid-template-columns: 7.5rem 1fr;
+    padding: 1rem 0.5rem;
+    gap: 0.9rem;
+}
+
+  .episodio-numero {
+    display: none;
+  }
+
+  .rodape-links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Celulares pequenos */
+@media (max-width: 500px) {
+  :root {
+    --cards-por-fileira: 2.3;
+    --top10-por-fileira: 1.8;
+  }
+
+  .fileira-grande {
+    --cards-por-fileira: 1.2;
+  }
+
+  /* a lupa do topo some (use o "Buscar" da barra de baixo),
+     mas o campo continua existindo para a busca funcionar */
+  .busca-icone,
+  .icone-sino {
+    display: none;
+  }
+
+  .busca {
+    border: none;
+    padding: 0;
+  }
+
+  .botao {
+    padding: 0.55rem 1.2rem 0.55rem 0.9rem;
+  }
+
+    .episodio {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Para quem prefere menos animações (configuração do sistema) */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* No celular, as setinhas feitas pelo CSS também somem */
+@supports selector(::scroll-button(*)) {
+    @media (max-width: 800px) {
+        .fileira-cards::scroll-button(*) {
+            display: none;
+        }
+    }
+}

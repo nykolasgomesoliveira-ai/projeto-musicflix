@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="inicio">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musicflix - Início</title>
+    <meta name="description" content="Catálogo - Cursos GRATUITOS de música, CONTENDO cursos de instrumentos e outros, feito com html e css.">
+    <link rel="icon" href="img/logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&display=block">
+    
+    <link rel="stylesheet" href="style.css">
+
+    <script src="script.js"></script>
+</head>
+<body>
+
+    <div class="perfis">
+        <img class="perfis-logo" src="img/logo.png" alt="Musicflix">
+        <div class="perfis-conteudo">
+            <h2 class="perfis-titulo">Quem está assistindo?</h2>
+            <ul class="perfis-lista">
+                <li>
+                    <button class="perfil-opcao" type="button" data-nome="musicflixer">
+                        <img src="img/login.jpeg" alt="">
+                        <span>Musicflixer</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="perfil-opcao" type="button" data-nome="turma">
+                        <img src="img/turma.jpeg" alt="">
+                        <span>Turma</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="perfil-opcao" type="button" data-nome="Convidado">
+                        <img src="img/convidado.jpeg" alt="">
+                        <span>Convidado</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="perfil-opcao" type="button" data-nome="Infantil">
+                        <img src="img/infantil.jpeg" alt="">
+                        <span>Infantil</span>
+                    </button>
+                </li>
+            </ul>
+            <p class="perfis-dica">Dica: para voltar a esta tela, use "Trocar perfil" no menu da foto.</p>
+        </div>
+    </div>
+
+    <audio id="tudum" src="Audio/vinheta.mp3" preload="auto"></audio>
+    
+
+    <header class="cabecalho">
+
+        <a class="logo" href="index.html">
+            <img src="img/logo.png" alt="Musicflix - Página Inicial">
+        </a>
+        <nav class="menu" aria-label="Menu Principal">
+            <span class="menu-botao" tabindex="0">Navegar <span class="material-symbols-outlined">arrow_drop_down</span></span>
+            <div class="menu-links">
+                <a class="menu-link ativo" href="index.html">Início</a>
+                <a class="menu-link" href="index.html#series">Cursos / Instrumentos</a>
+                <a class="menu-link" href="index.html#filmes">Estilos Musicais</a>
+                <a class="menu-link" href="index.html#em-alta">Bombando</a>
+                <a class="menu-link" href="index.html#minha-lista">Minha lista</a>
+            </div>
+        </nav>
+
+        <div class="cabecalho-direita">
+            <form class="busca" action="index.html" role="search">
+                <label class="busca-icone" for="busca-campo" title="Buscar (atalho: tecla /)">
+                    <span class="material-symbols-outlined">search</span>
+                </label>
+                <input class="busca-campo" id="busca-campo" name="busca" type="search" placeholder="Cursos e estilos" autocomplete="off">
+            </form>
+
+            <span class="icone-sino" title="Novidades">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="sino-contador">3</span>
+            </span>
+
+            <div class="perfil" tabindex="0">
+                <img class="perfil-avatar foto-perfil" src="img/avatar.png" alt="Foto do perfil">
+                <span class="material-symbols-outlined perfil-seta">arrow_drop_down</span>
+                <div class="perfil-menu">
+                    <a class="perfil-menu-item" href="index.html"><img class="foto-perfil" src="img/avatar.png" alt=""> <span class="nome-perfil">Musicflixer</span></a>
+                    <a class="perfil-menu-item" href="index.html?trocar-perfil"><span class="material-symbols-outlined">switch_account</span> Trocar perfil</a>
+                    <a class="perfil-menu-item" href="index.html#minha-lista"><span class="material-symbols-outlined">bookmark</span> Minha lista</a>
+                    <hr>
+                    <a class="perfil-menu-item" href="index.html#categorias"><span class="material-symbols-outlined">help</span> Central de Ajuda</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="destaque">
+            <div class="destaques-midia">
+                <img class="destaque-imagem" src="img/guitarra.jpg" alt="Curso de Guitarra">
+
+                <iframe class="video-fundo"
+                src="https://www.youtube.com/embed/Wb3kaP580kA?autoplay=1&mute=1&controls=0&loop=1&playlist=Wb3kaP580kA&playsinline=1&rel=0&iv_load_policy=3&disablekb=1&fs=0&hl=pt-BR&enablejsapi=1"
+                title="Apresentação do Curso de Guitarra"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"
+                tabindex="-1"></iframe>
+            </div>
+
+            <div class="destaque-sombra"></div>
+
+            <div class="destaque-conteudo">
+                <p class="selo"><span class="selo-letra">M</span>CURSO DESTAQUE</p>
+
+                <h1 class="destaque-titulo">Curso de Guitarra</h1>
+
+                <p class="ranking">
+                    <span class="selo-top10"><small>TOP</small><b>10</b></span>
+                    Top 1 em cursos hoje!
+                </p>
+
+                <p class="destaque-descricao">Quer aprender novas ideias de acordes sofisticados, arranjos, criar frases e melhorar seu solo? Acesse esse Curso Completo de Guitarra totalmente Gratuito já!</p>
+
+                <div class="botoes">
+                    <a class="botao botao-branco" href="detalhe-stranger-things.html">
+                        <span class="material-symbols-outlined">play_arrow</span> Assistir Grátis
+                    </a>
+                    <a class="botao botao-cinza" href="detalhe-stranger-things.html">
+                        <span class="material-symbols-outlined">info</span> Mais informações
+                    </a>
+                </div>
+            </div>
+
+            <div class="destaque-lateral">
+                <button class="botao-redondo botao-som" type="button" aria-label="Ligar o som do vídeo" title="Ligar som">
+                    <span class="material-symbols-outlined">volume_off</span>
+                </button>
+                <span class="destaque-classificacao">
+                    <span class="classificacao classificacao-L" title="Livre para todas as idades">L</span>
+                </span>      
+            </div>
+        </section> 
+        
+        <section class="resultados">
+            <div class="resultados-topo">
+                <h2 class="resultados-titulo" aria-live="polite">Resultados da busca</h2>
+                <button class="resultados-limpar" type="button">
+                    <span class="material-symbols-outlined">close</span> Limpar busca
+                </button>
+            </div>
+            <div class="resultados-grade"></div>
+            <div class="resultados-vazio">
+                <p>Sua busca não encontrou nenhum curso.</p>
+                <p>Sugestões:</p>
+                <ul>
+                    <li>Experimente outras palavras ou confira se não tem erro de digitação.</li>
+                    <li>Procure por um instrumento ou estilo, como <a href="index.html?busca=Guitarra">Guitarra</a>, <a href="index.html?busca=Worship">Worship</a> ou <a href="index.html?busca=Teclado">Teclado</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="catalogo">
+            <section class="fileira" id="em-alta">
+                <h2 class="fileira-titulo">Em alta</h2>
+                <div class="fileira-cards">
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-guitarra.html">
+                            <img class="card-imagem" src="img/guitarra.jpg" alt="Curso de Guitarra Elétrica">
+                            <span class="card-nome">Curso de Guitarra</span>
+                            <span class="card-etiqueta">Curso completo</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-guitarra.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-guitarra.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">99% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Instrumentos &bull; Solos &bull; Gratuito</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-worship.html">
+                            <img class="card-imagem" src="img/worship.jpg" alt="Curso de Estilo Worship">
+                            <span class="card-nome">Estilo Worship</span>
+                            <span class="selo-top10"><small>TOP</small><b>2</b></span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-worship.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-worship.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">98% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Worship &bull; Banda &bull; Adoração</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-teclado.html">
+                            <img class="card-imagem" src="img/teclado.jpg" alt="Curso Completo de Teclado">
+                            <span class="card-nome">Curso de Teclado</span>
+                            <span class="selo-top10"><small>TOP</small><b>3</b></span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-teclado.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-teclado.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">97% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Teclas &bull; Harmonia &bull; Piano</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-black.html">
+                            <img class="card-imagem" src="img/black.jpg" alt="Curso de Estilo Black">
+                            <span class="card-nome">Estilo Black</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-black.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-black.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Soul &bull; R&amp;B &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-violao.html">
+                            <img class="card-imagem" src="img/violao.jpg" alt="Curso de Violão Completo">
+                            <span class="card-nome">Curso de Violão</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-violao.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-violao.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Acústico &bull; Dedilhado &bull; Batidas</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-rock.html">
+                            <img class="card-imagem" src="img/rock.jpg" alt="Curso de Estilo Rock">
+                            <span class="card-nome">Estilo Rock</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-rock.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-rock.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">94% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Riffs &bull; Energia &bull; Clássicos</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-baixo.html">
+                            <img class="card-imagem" src="img/baixo.jpg" alt="Curso de Contrabaixo Elétrico">
+                            <span class="card-nome">Curso de Baixo</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-baixo.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-baixo.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Contrabaixo &bull; Slap &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-bateria.html">
+                            <img class="card-imagem" src="img/bateria.jpg" alt="Curso Completo de Bateria Acústica">
+                            <span class="card-nome">Curso de Bateria</span>
+                            <span class="card-etiqueta">Novo curso</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-bateria.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-bateria.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Ritmo &bull; Coordenação &bull; Técnica</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-canto.html">
+                            <img class="card-imagem" src="img/canto.jpg" alt="Curso de Canto">
+                            <span class="card-nome">Curso de Canto</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-canto.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-canto.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">93% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Técnica Vocal &bull; Afinação &bull; Voz</p>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <a class="card-link" href="detalhe-gospel.html">
+                            <img class="card-imagem" src="img/gospel.jpg" alt="Curso de Estilo Gospel">
+                            <span class="card-nome">Estilo Gospel</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-gospel.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-gospel.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Gospel &bull; Coral &bull; Instrumentos</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FILEIRA TOP 10 (4 mais acessados) -->
+            <section class="fileira" id="top-10">
+                <h2 class="fileira-titulo">Top 10 no Brasil hoje</h2>
+                <div class="fileira-cards">
+
+                    <!-- 1º lugar: Guitarra -->
+                    <a class="card-top10" href="detalhe-guitarra.html">
+                        <span class="top10-numero">1</span>
+                        <span class="card-top10-imagem">
+                            <img src="img/guitarra.jpg" alt="1° lugar: Curso de Guitarra" loading="lazy">
+                            <span class="card-nome">Curso de Guitarra</span>
+                        </span>
+                    </a>
+
+                    <!-- 2º lugar: Estilo Worship -->
+                    <a class="card-top10" href="detalhe-worship.html">
+                        <span class="top10-numero">2</span>
+                        <span class="card-top10-imagem">
+                            <img src="img/worship.jpg" alt="2° lugar: Estilo Worship" loading="lazy">
+                            <span class="card-nome">Estilo Worship</span>
+                        </span>
+                    </a>
+
+                    <!-- 3º lugar: Curso de Teclado -->
+                    <a class="card-top10" href="detalhe-teclado.html">
+                        <span class="top10-numero">3</span>
+                        <span class="card-top10-imagem">
+                            <img src="img/teclado.jpg" alt="3° lugar: Curso de Teclado" loading="lazy">
+                            <span class="card-nome">Curso de Teclado</span>
+                        </span>
+                    </a>
+
+                    <!-- 6º lugar: Estilo Rock -->
+                    <a class="card-top10" href="detalhe-rock.html">
+                        <span class="top10-numero">6</span>
+                        <span class="card-top10-imagem">
+                            <img src="img/rock.jpg" alt="6° lugar: Estilo Rock" loading="lazy">
+                            <span class="card-nome">Estilo Rock</span>
+                        </span>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- FILEIRA: CONTINUAR ASSISTINDO -->
+            <section class="fileira">
+                <h2 class="fileira-titulo">Continuar assistindo como <span class="nome-perfil">Musicflixer</span></h2>
+                <div class="fileira-cards">
+
+                    <!-- Curso de Baixo -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-baixo.html">
+                            <img class="card-imagem" src="img/baixo.jpg" alt="Curso de Contrabaixo Elétrico" loading="lazy">
+                            <span class="card-nome">Curso de Baixo</span>
+                            <span class="progresso"><span class="progresso-preenchido progresso-70"></span></span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-baixo.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-baixo.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Contrabaixo &bull; Slap &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <!-- Curso de Bateria -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-bateria.html">
+                            <img class="card-imagem" src="img/bateria.jpg" alt="Curso Completo de Bateria Acústica" loading="lazy">
+                            <span class="card-nome">Curso de Bateria</span>
+                            <span class="progresso"><span class="progresso-preenchido progresso-30"></span></span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-bateria.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-bateria.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Ritmo &bull; Coordenação &bull; Técnica</p>
+                        </div>
+                    </div>
+
+                    <!-- Curso de Violão -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-violao.html">
+                            <img class="card-imagem" src="img/violao.jpg" alt="Curso de Violão Completo" loading="lazy">
+                            <span class="card-nome">Curso de Violão</span>
+                            <span class="progresso"><span class="progresso-preenchido progresso-50"></span></span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-violao.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-violao.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Acústico &bull; Dedilhado &bull; Batidas</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FILEIRA: EXPLORE POR CATEGORIA -->
+            <section class="fileira" id="categorias">
+                <h2 class="fileira-titulo">Explore por categoria</h2>
+                <div class="fileira-cards fileira-categorias">
+                    
+                    <a class="categoria categoria-vermelho" href="index.html?busca=Guitarra">
+                        <span class="material-symbols-outlined">music_note</span>
+                        <span class="categorias-nome">Guitarra</span>
+                    </a>
+
+                    <a class="categoria categoria-roxo" href="index.html?busca=Worship">
+                        <span class="material-symbols-outlined">church</span>
+                        <span class="categorias-nome">Worship</span>
+                    </a>
+
+                    <a class="categoria categoria-azul" href="index.html?busca=Teclado">
+                        <span class="material-symbols-outlined">piano</span>
+                        <span class="categorias-nome">Teclado</span>
+                    </a>
+
+                    <a class="categoria categoria-ciano" href="index.html?busca=Violão">
+                        <span class="material-symbols-outlined">queue_music</span>
+                        <span class="categorias-nome">Violão</span>
+                    </a>
+
+                    <a class="categoria categoria-cinza" href="index.html?busca=Rock">
+                        <span class="material-symbols-outlined">album</span>
+                        <span class="categorias-nome">Rock</span>
+                    </a>
+
+                    <a class="categoria categoria-laranja" href="index.html?busca=Bateria">
+                        <span class="material-symbols-outlined">graphic_eq</span>
+                        <span class="categorias-nome">Bateria</span>
+                    </a>
+
+                    <a class="categoria categoria-amarelo" href="index.html?busca=Baixo">
+                        <span class="material-symbols-outlined">equalizer</span>
+                        <span class="categorias-nome">Baixo</span>
+                    </a>
+
+                    <a class="categoria categoria-verde" href="index.html?busca=Canto">
+                        <span class="material-symbols-outlined">mic</span>
+                        <span class="categorias-nome">Canto</span>
+                    </a>
+                </div>
+            </section>
+
+
+            <!-- FILEIRA: CURSOS DE INSTRUMENTOS (CARDS GRANDES) -->
+            <section class="fileira" id="series">
+                <h2 class="fileira-titulo">Cursos de Instrumentos &amp; Canto</h2>
+                <div class="fileira-cards fileira-grande">
+
+                    <!-- Guitarra -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-stranger-things.html">
+                            <img class="card-imagem" src="img/guitarra.jpg" alt="Curso de Guitarra Elétrica" loading="lazy">
+                            <span class="card-nome">Curso de Guitarra</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-stranger-things.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-stranger-things.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">99% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Instrumentos &bull; Solos &bull; Gratuito</p>
+                        </div>
+                    </div>
+
+                    <!-- Baixo -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-baixo.html">
+                            <img class="card-imagem" src="img/baixo.jpg" alt="Curso de Contrabaixo Elétrico" loading="lazy">
+                            <span class="card-nome">Curso de Baixo</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-baixo.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-baixo.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Contrabaixo &bull; Slap &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <!-- Bateria -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-bateria.html">
+                            <img class="card-imagem" src="img/bateria.jpg" alt="Curso Completo de Bateria Acústica" loading="lazy">
+                            <span class="card-nome">Curso de Bateria</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-bateria.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-bateria.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Ritmo &bull; Coordenação &bull; Técnica</p>
+                        </div>
+                    </div>
+
+                    <!-- Teclado -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-teclado.html">
+                            <img class="card-imagem" src="img/teclado.jpg" alt="Curso Completo de Teclado" loading="lazy">
+                            <span class="card-nome">Curso de Teclado</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-teclado.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-teclado.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">97% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Teclas &bull; Harmonia &bull; Piano</p>
+                        </div>
+                    </div>
+
+                    <!-- Violão -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-violao.html">
+                            <img class="card-imagem" src="img/violao.jpg" alt="Curso de Violão Completo" loading="lazy">
+                            <span class="card-nome">Curso de Violão</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-violao.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-violao.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Acústico &bull; Dedilhado &bull; Batidas</p>
+                        </div>
+                    </div>
+
+                    <!-- Canto -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-canto.html">
+                            <img class="card-imagem" src="img/canto.jpg" alt="Curso de Canto" loading="lazy">
+                            <span class="card-nome">Curso de Canto</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-canto.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-canto.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">93% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Técnica Vocal &bull; Afinação &bull; Voz</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            
+            <!-- FILEIRA: ESTILOS MUSICAIS -->
+            <section class="fileira" id="filmes">
+                <h2 class="fileira-titulo">Cursos por Estilos Musicais</h2>
+                <div class="fileira-cards">
+
+                    <!-- Estilo Worship -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-worship.html">
+                            <img class="card-imagem" src="img/worship.jpg" alt="Curso de Estilo Worship" loading="lazy">
+                            <span class="card-nome">Estilo Worship</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-worship.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-worship.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">98% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Worship &bull; Banda &bull; Adoração</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Black -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-black.html">
+                            <img class="card-imagem" src="img/black.jpg" alt="Curso de Estilo Black" loading="lazy">
+                            <span class="card-nome">Estilo Black</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-black.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-black.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Soul &bull; R&amp;B &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Rock -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-rock.html">
+                            <img class="card-imagem" src="img/rock.jpg" alt="Curso de Estilo Rock" loading="lazy">
+                            <span class="card-nome">Estilo Rock</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-rock.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-rock.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">94% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Riffs &bull; Energia &bull; Clássicos</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Jazz -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-jazz.html">
+                            <img class="card-imagem" src="img/jazz.jpg" alt="Curso de Estilo Jazz" loading="lazy">
+                            <span class="card-nome">Estilo Jazz</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-jazz.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-jazz.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Improvisação &bull; Harmonia &bull; Técnica</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Gospel -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-gospel.html">
+                            <img class="card-imagem" src="img/gospel.jpg" alt="Curso de Estilo Gospel" loading="lazy">
+                            <span class="card-nome">Estilo Gospel</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-gospel.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-gospel.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Gospel &bull; Coral &bull; Instrumentos</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- FILEIRA: MINHA LISTA -->
+            <section class="fileira" id="minha-lista">
+                <h2 class="fileira-titulo">Minha lista</h2>
+                <div class="fileira-cards">
+
+                    <!-- Curso de Guitarra -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-stranger-things.html">
+                            <img class="card-imagem" src="img/guitarra.jpg" alt="Curso de Guitarra Elétrica" loading="lazy">
+                            <span class="card-nome">Curso de Guitarra</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-stranger-things.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-stranger-things.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">99% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Instrumentos &bull; Solos &bull; Gratuito</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Worship -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-worship.html">
+                            <img class="card-imagem" src="img/worship.jpg" alt="Curso de Estilo Worship" loading="lazy">
+                            <span class="card-nome">Estilo Worship</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-worship.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-worship.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">98% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Worship &bull; Banda &bull; Adoração</p>
+                        </div>
+                    </div>
+
+                    <!-- Curso de Teclado -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-teclado.html">
+                            <img class="card-imagem" src="img/teclado.jpg" alt="Curso Completo de Teclado" loading="lazy">
+                            <span class="card-nome">Curso de Teclado</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-teclado.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-teclado.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">97% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Teclas &bull; Harmonia &bull; Piano</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Black -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-black.html">
+                            <img class="card-imagem" src="img/black.jpg" alt="Curso de Estilo Black" loading="lazy">
+                            <span class="card-nome">Estilo Black</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-black.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-black.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">96% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Soul &bull; R&amp;B &bull; Groove</p>
+                        </div>
+                    </div>
+
+                    <!-- Curso de Violão -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-violao.html">
+                            <img class="card-imagem" src="img/violao.jpg" alt="Curso de Violão Completo" loading="lazy">
+                            <span class="card-nome">Curso de Violão</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-violao.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-violao.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">95% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Acústico &bull; Dedilhado &bull; Batidas</p>
+                        </div>
+                    </div>
+
+                    <!-- Estilo Rock -->
+                    <div class="card">
+                        <a class="card-link" href="detalhe-rock.html">
+                            <img class="card-imagem" src="img/rock.jpg" alt="Curso de Estilo Rock" loading="lazy">
+                            <span class="card-nome">Estilo Rock</span>
+                        </a>
+                        <div class="card-info">
+                            <div class="card-botoes">
+                                <a class="botao-redondo botao-redondo-branco" href="detalhe-rock.html#trailer" title="Assistir"><span class="material-symbols-outlined icone-cheio">play_arrow</span></a>
+                                <button class="botao-redondo botao-lista" type="button" title="Adicionar à Minha lista"><span class="material-symbols-outlined">add</span></button>
+                                <button class="botao-redondo botao-gostei" type="button" title="Gostei"><span class="material-symbols-outlined">thumb_up</span></button>
+                                <a class="botao-redondo botao-mais" href="detalhe-rock.html" title="Mais informações"><span class="material-symbols-outlined">expand_more</span></a>
+                            </div>
+                            <p class="card-dados"><span class="relevancia">94% relevante</span> <span class="classificacao classificacao-L">L</span> Curso completo</p>
+                            <p class="card-generos">Riffs &bull; Energia &bull; Clássicos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MENSAGEM QUE APARECE QUANDO A LISTA FICA VAZIA -->
+                <p class="fileira-vazia">
+                    <span class="material-symbols-outlined">bookmark_add</span>
+                    <span>Sua lista está vazia. Clique no <strong>+</strong> de um curso (ou no + da página dele) para adicionar.</span>
+                </p>
+            </section>
+        </div>
+    </main>
+
+
+    <!-- RODAPÉ: LINKS FINAIS DA PÁGINA -->
+    <footer class="rodape">
+        <ul class="rodape-links">
+            <li><a href="index.html#categorias">Central de Ajuda</a></li>
+            <li><a href="index.html#series">Cursos Gratuitos</a></li>
+            <li><a href="index.html">Sobre a Musicflix</a></li>
+            <li><a href="index.html#filmes">Estilos Musicais</a></li>
+            <li><a href="index.html">Termos de Uso</a></li>
+            <li><a href="index.html">Privacidade</a></li>
+            <li><a href="index.html">Avisos Legais</a></li>
+            <li><a href="index.html">Entre em contato</a></li>
+        </ul>
+
+        <!-- <details> ABRE E FECHA SOZINHO QUANDO CLICADO (SEM JAVASCRIPT!) -->
+        <details class="codigo-servico">
+            <summary>Código do serviço</summary>
+            <p>Seu código é: 2026-MUSICFLIX-FREE</p>
+        </details>
+
+        <p>&copy; 2026 Musicflix &middot; feito com HTML e CSS por Musicflixer</p>
+        <p class="rodape-aviso">
+            Projeto educacional gratuito, sem fins lucrativos. Nomes, imagens e aulas pertencem aos seus respectivos criadores.
+            Os vídeos são exibidos pelo <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>.
+        </p>
+    </footer>
+
+
+    <!-- BARRA DE NAVEGAÇÃO DO CELULAR -->
+    <nav class="navegacao-celular" aria-label="Navegação do celular">
+        <a href="index.html" class="ativo"><span class="material-symbols-outlined">home</span>Início</a>
+        <a href="index.html#series"><span class="material-symbols-outlined">tv</span>Cursos</a>
+        <a href="index.html#filmes"><span class="material-symbols-outlined">movie</span>Estilos</a>
+        <label for="busca-campo"><span class="material-symbols-outlined">search</span>Buscar</label>
+        <a href="index.html#minha-lista"><span class="material-symbols-outlined">bookmark</span>Minha lista</a>
+    </nav>
+
+</body>
+</html>

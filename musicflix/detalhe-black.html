@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-pagina="detalhe">
+<!--
+  ===================================================================
+  MUSICFLIX - PÁGINA DE DETALHES: ESTILO BLACK MUSIC
+  ===================================================================
+  Esta página mostra tudo sobre um curso: aula demonstrativa, informações,
+  módulos/aulas, cursos parecidos e o link para assistir.
+
+  COMO CRIAR A PÁGINA DE UM CURSO NOVO
+  1. Copie este arquivo e renomeie. Ex: detalhe-meu-curso.html
+  2. Troque os textos (título, descrição, instrutores, estilos...).
+  3. Coloque as imagens na pasta img/
+     e troque os endereços (src) nesta página.
+  4. Troque o código do vídeo do YouTube (procure por "TRAILER").
+  5. Troque o link do botão Assistir (procure por "ASSISTIR").
+  6. Na index.html, faça um card apontar para esta página:
+     <a class="card-link" href="detalhe-meu-curso.html">
+  ===================================================================
+-->
+<head>
+  <!-- ============ CONFIGURAÇÕES DA PÁGINA (não aparecem na tela) ============ -->
+
+  <!-- charset UTF-8: permite usar acentos (ç, ã, é...) -->
+  <meta charset="UTF-8">
+  <!-- viewport: faz o site se ajustar à tela do celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title: o texto que aparece na aba do navegador -->
+  <title>Curso de Black Music Completo e Gratuito | Musicflix</title>
+  <!-- description: o resumo que aparece no Google -->
+  <meta name="description" content="Quer aprender novas ideias de grooves, swing, harmonias de Soul, R&B e Funk e melhorar sua musicalidade? Acesse esse Curso Completo de Black Music totalmente Gratuito já!">
+  <!-- ícone da aba do navegador (favicon) -->
+  <link rel="icon" href="img/favicon.png">
+
+      <!-- Fontes do Google: a letra "Inter" e os ícones "Material Symbols" -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://googleapis.com">
+    <link rel="stylesheet" href="https://googleapis.com">
+
+    <!-- NOSSO ESTILO: todo o visual do site está neste arquivo -->
+    <link rel="stylesheet" href="css/estilo.css">
+
+    <!-- NOSSO JAVASCRIPT: perfis, busca, Minha lista, som do trailer...
+         Ele fica aqui em cima para decidir, antes da página aparecer,
+         se a tela "Quem está assistindo?" deve ser mostrada. -->
+    <script src="js/script.js"></script>
+</head>
+
+<body>
+
+    <!-- =========================================================================
+         1. CABEÇALHO: logo, menu, busca e perfil (fica preso no topo)
+         ========================================================================= -->
+    <header class="cabecalho">
+
+        <!-- Logo: clique nele para voltar à página inicial.
+             TROQUE a imagem img/logo.png pela logo da SUA plataforma! -->
+        <a class="logo" href="index.html">
+            <img src="img/logo.png" alt="Musicflix - página inicial">
+        </a>
+
+        <!-- Menu: os links com # levam até uma parte da página inicial -->
+        <nav class="menu" aria-label="Menu principal">
+            <!-- "Navegar" só aparece no celular -->
+            <span class="menu-botao" tabindex="0">Navegar <span class="material-symbols-outlined">arrow_drop_down</span></span>
+            <div class="menu-links">
+                <a class="menu-link" href="index.html">Início</a>
+                <a class="menu-link" href="index.html#series">Cursos / Instrumentos</a>
+                <a class="menu-link ativo" href="index.html#filmes">Estilos Musicais (extras)</a>
+                <a class="menu-link" href="index.html#em-alta">Bombando</a>
+
+                            <a class="menu-link" href="index.html#minha-lista">Minha lista</a>
+        </div>
+    </nav>
+
+    <div class="cabecalho-direita">
+        <!-- BUSCA: na página inicial, os títulos são filtrados enquanto você digita (JavaScript). Nas outras páginas, ao apertar Enter, ela leva você para index.html?busca=o-que-voce-digitou. Atalho do teclado: tecla / -->
+        <form class="busca" action="index.html" role="search">
+            <label class="busca-icone" for="busca-campo" title="Buscar (atalho: tecla /)">
+                <span class="material-symbols-outlined">search</span>
+            </label>
+            <input class="busca-campo" id="busca-campo" name="busca" type="search" placeholder="Cursos e estilos" autocomplete="off">
+        </form>
+
+        <!-- Sino de notificações com a bolinha vermelha -->
+        <span class="icone-sino" title="Novidades">
+            <span class="material-symbols-outlined">notifications</span>
+            <span class="sino-contador">3</span>
+        </span>
+
+        <!-- Perfil: passe o mouse para abrir o menu -->
+        <div class="perfil" tabindex="0">
+            <img class="perfil-avatar foto-perfil" src="img/avatar.png" alt="Foto do perfil">
+            <span class="material-symbols-outlined perfil-seta">arrow_drop_down</span>
+            <div class="perfil-menu">
+                <!-- O JavaScript troca o nome e a foto pelo perfil escolhido -->
+                <a class="perfil-menu-item" href="index.html"><img class="foto-perfil" src="img/avatar.png" alt=""> <span class="nome-perfil">Foltts</span></a>
+                <a class="perfil-menu-item" href="index.html?trocar-perfil"><span class="material-symbols-outlined">switch_account</span> Trocar perfil</a>
+                <a class="perfil-menu-item" href="index.html#minha-lista"><span class="material-symbols-outlined">bookmark</span> Minha lista</a>
+                <hr>
+                <a class="perfil-menu-item" href="#sobre"><span class="material-symbols-outlined">help</span> Central de Ajuda</a>
+            </div>
+        </div>
+
+            </div>
+</header>
+
+<main>
+
+    <!-- =========================================================================
+         TOPO DA PÁGINA: imagem grande, título, informações e botões
+         ========================================================================= -->
+    <section class="detalhe-topo">
+        <!-- Imagem grande do fundo (fica do lado direito) -->
+        <img class="detalhe-fundo" src="img/black.jpg" alt="">
+        <!-- Sombra para o texto ficar legível -->
+        <div class="detalhe-sombra"></div>
+
+        <div class="detalhe-conteudo">
+            <p class="selo"><span class="selo-letra">M</span>ESTILO DESTAQUE</p>
+
+            <h1 class="detalhe-titulo">Especial Estilo Black Music</h1>
+
+            <!-- Linha de informações rápidas -->
+            <p class="detalhe-dados">
+                <span class="relevancia">99% relevante</span>
+                <span>2026</span>
+                <span class="classificacao classificacao-L" title="Livre para todas as idades">L</span>
+                <span>CURSO COMPLETO &middot; GRATUITO</span>
+                <span class="selo-hd">HD</span>
+            </p>
+
+            <p class="ranking">
+                <span class="selo-top10"><small>TOP</small><b>1</b></span>
+                Top 1 em Estilos Musicais Hoje!
+            </p>
+
+            <p class="detalhe-sinopse">Mergulhe na linguagem da Black Music do zero ao avançado em um curso completo e 100% gratuito. Domine o swing característico, acordes de Soul e Neo-Soul, grooves de Funk, R&B contemporâneo e arranjos cheios de balanço passo a passo.</p>
+
+                    <div class="botoes">
+            <!-- ASSISTIR: link para iniciar o curso gratuito. -->
+            <a class="botao botao-branco" href="#episodios">
+                <span class="material-symbols-outlined">play_arrow</span> Assistir Grátis
+            </a>
+
+            <!-- Este botão leva até a aula demonstrativa, mais abaixo na página (#trailer) -->
+            <a class="botao botao-cinza" href="#trailer">
+                <span class="material-symbols-outlined">movie</span> Aula Aberta
+            </a>
+
+            <!-- BOTÕES QUE LIGAM E DESLIGAM
+                 O checkbox fica invisível; clicar no label marca/desmarca (HTML e CSS).
+                 O "for" do label precisa ser igual ao "id" do input.
+                 O JavaScript salva a escolha: o título aparece na Minha lista da página inicial! -->
+            <input class="liga-desliga" type="checkbox" id="marcar-lista">
+            <label class="botao-redondo" for="marcar-lista" title="Adicionar à Minha lista">
+                <span class="material-symbols-outlined icone-desligado">add</span>
+                <span class="material-symbols-outlined icone-ligado">check</span>
+            </label>
+
+            <input class="liga-desliga" type="checkbox" id="marcar-gostei">
+            <label class="botao-redondo" for="marcar-gostei" title="Gostei">
+                <span class="material-symbols-outlined icone-gostei">thumb_up</span>
+            </label>
+        </div>
+    </div>
+</section>
+
+
+<!-- ======================================================================
+     TRAILER + INFORMAÇÕES (duas colunas no computador)
+     ====================================================================== -->
+<div class="detalhe-corpo">
+
+    <!-- Coluna da esquerda: o trailer -->
+<section class="detalhe-trailer" id="trailer">
+  <h2 class="secao-titulo">Apresentação do Curso</h2>
+
+  <!-- VÍDEO DO YOUTUBE (vídeo de verdade, com som e controles)
+       Como pegar o código de outro vídeo:
+       1. Abra o vídeo no YouTube.
+       2. Copie o código que vem depois de "watch?v=" no endereço.
+       3. Troque o código depois de "/embed/" no src abaixo. -->
+  <div class="player">
+    <iframe
+        src="https://www.youtube.com/embed/Wb3kaP580kA?rel=0&hl=pt-BR"
+        title="Apresentação do Curso Estilo Black Music Completo e Gratuito"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+        loading="lazy"></iframe>
+  </div>
+  <p class="dica-trailer">
+    Aula demonstrativa gratuita &middot; Especial Estilo Black Music &middot;
+    <a href="#episodios">Ver todas as aulas abaixo</a>
+  </p>
+</section>
+
+<!-- Coluna da direita: informações (<aside> = conteúdo lateral) -->
+<aside class="detalhe-lateral">
+  <p><span class="rotulo">Instrutores:</span> Equipe Musicflix, Mestres da Black Music, <a href="#sobre"><em>mais</em></a></p>
+  <p><span class="rotulo">Vertentes:</span> Soul, Funk, R&B, Neo-Soul, Motown, Groove</p>
+  <p><span class="rotulo">Este curso é:</span> Prático, Didático, Completo e Gratuito</p>
+  <p><span class="rotulo">Nível:</span> Do Iniciante ao Avançado</p>
+</aside>
+
+        <!-- Caixa com o acesso gratuito ao curso -->
+        <div class="onde-assistir">
+          <p>Curso Completo Disponível 100% Gratuitamente na Musicflix.</p>
+          <a class="botao botao-branco" href="#episodios">
+            <span class="material-symbols-outlined">open_in_new</span> Começar Agora Grátis
+          </a>
+        </div>
+      </aside>
+    </div>
+
+
+    <!-- ==========================================================
+         AULAS DO CURSO COMPLETO
+         <ol> é uma lista numerada; cada <li> é um item da lista.
+         ========================================================== -->
+    <section class="secao" id="episodios">
+      <div class="secao-cabecalho">
+        <h2 class="secao-titulo">Aulas do Curso</h2>
+        <span class="temporada">Curso Completo</span>
+      </div>
+      <ol class="episodios">
+        <!-- AULA: copie desde <li> até </li> para criar outra. -->
+        <li>
+          <a class="episodio" href="#trailer">
+            <span class="episodio-numero">1</span>
+            <span class="episodio-imagem">
+              <img src="img/black.jpg" alt="" loading="lazy">
+              <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+            </span>
+            <span class="episodio-texto">
+              <span class="episodio-topo">
+                <span class="episodio-titulo">Aula 1: Raízes da Black Music, swing e sensação rítmica</span>
+                <span class="episodio-duracao">35min</span>
+              </span>
+
+                              <span class="episodio-descricao">Entenda a história e a essência do balanço na Black Music, aprenda a sentir o pulso no contratempo e faça seus primeiros exercícios de divisão rítmica.</span>
+            </span>
+        </a>
+    </li>
+    <li>
+        <a class="episodio" href="#trailer">
+            <span class="episodio-numero">2</span>
+            <span class="episodio-imagem">
+                <img src="img/black.jpg" alt="" loading="lazy">
+                <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+            </span>
+            <span class="episodio-texto">
+                <span class="episodio-topo">
+                    <span class="episodio-titulo">Aula 2: Acordes de Soul, extensões e voicings abertos</span>
+                    <span class="episodio-duracao">42min</span>
+                </span>
+                <span class="episodio-descricao">Domine acordes com sétima, nona, décima primeira e décima terceira, além de conduções de vozes suaves típicas da era Motown e Stax.</span>
+            </span>
+        </a>
+    </li>
+    <li>
+        <a class="episodio" href="#trailer">
+            <span class="episodio-numero">3</span>
+            <span class="episodio-imagem">
+                <img src="img/black.jpg" alt="" loading="lazy">
+                <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+            </span>
+            <span class="episodio-texto">
+                <span class="episodio-topo">
+                    <span class="episodio-titulo">Aula 3: Grooves de Funk, síncopes e notas fantasmas</span>
+                    <span class="episodio-duracao">38min</span>
+
+                                </span>
+            <span class="episodio-descricao">Desenvolva precisão milimétrica no "one" (primeiro tempo) com levadas sincopadas, abafamentos percussivos e controle total de dinâmica.</span>
+        </span>
+    </a>
+</li>
+<li>
+    <a class="episodio" href="#trailer">
+        <span class="episodio-numero">4</span>
+        <span class="episodio-imagem">
+            <img src="img/black.jpg" alt="" loading="lazy">
+            <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+        </span>
+        <span class="episodio-texto">
+            <span class="episodio-topo">
+                <span class="episodio-titulo">Aula 4: R&B clássico e contemporâneo na prática</span>
+                <span class="episodio-duracao">48min</span>
+            </span>
+            <span class="episodio-descricao">Aprenda progressões emocionantes, floreios melódicos e ornamentos sutis para acompanhar vocais e criar bases modernas de R&B.</span>
+        </span>
+    </a>
+</li>
+<li>
+    <a class="episodio" href="#trailer">
+        <span class="episodio-numero">5</span>
+        <span class="episodio-imagem">
+            <img src="img/black.jpg" alt="" loading="lazy">
+            <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+        </span>
+        <span class="episodio-texto">
+            <span class="episodio-topo">
+                <span class="episodio-titulo">Aula 5: Linguagem Neo-Soul, double stops e slides</span>
+                <span class="episodio-duracao">45min</span>
+
+                            </span>
+            <span class="episodio-descricao">Dê sofisticação e fluidez ao seu toque dominando intervalos em cordas duplas, ligados expressivos e o micro-timing característico do Neo-Soul.</span>
+        </span>
+    </a>
+</li>
+<li>
+    <a class="episodio" href="#trailer">
+        <span class="episodio-numero">6</span>
+        <span class="episodio-imagem">
+            <img src="img/black.jpg" alt="" loading="lazy">
+            <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+        </span>
+        <span class="episodio-texto">
+            <span class="episodio-topo">
+                <span class="episodio-titulo">Aula 6: Rearmonização, acordes de passagem e diminutos</span>
+                <span class="episodio-duracao">50min</span>
+            </span>
+            <span class="episodio-descricao">Saia do básico aprendendo empréstimo modal, dominantes secundários e movimentos cromáticos para enriquecer qualquer progressão harmônica.</span>
+        </span>
+    </a>
+</li>
+<li>
+    <a class="episodio" href="#trailer">
+        <span class="episodio-numero">7</span>
+        <span class="episodio-imagem">
+            <img src="img/black.jpg" alt="" loading="lazy">
+            <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+        </span>
+        <span class="episodio-texto">
+            <span class="episodio-topo">
+                <span class="episodio-titulo">Aula 7: Improvisação, escala blues e fraseado gospel</span>
+                <span class="episodio-duracao">54min</span>
+            </span>
+
+                      <span class="episodio-descricao">Entenda como misturar pentatônicas maiores e menores, cromatismos e frases inspiradas no gospel americano sobre playbacks de Black Music.</span>
+        </span>
+      </a>
+    </li>
+    <li>
+      <a class="episodio" href="#trailer">
+        <span class="episodio-numero">8</span>
+        <span class="episodio-imagem">
+          <img src="img/black.jpg" alt="" loading="lazy">
+          <span class="episodio-play"><span class="material-symbols-outlined icone-cheio">play_arrow</span></span>
+        </span>
+        <span class="episodio-texto">
+          <span class="episodio-topo">
+            <span class="episodio-titulo">Aula 8: Timbres quentes, efeitos e jam completa</span>
+            <span class="episodio-duracao">55min</span>
+          </span>
+          <span class="episodio-descricao">Aprenda a timbrar com foco em médios encorpados, usar envelope filter, chorus e compressor, e tocar um arranjo completo aplicando tudo o que aprendeu.</span>
+        </span>
+      </a>
+    </li>
+  </ol>
+</section>
+
+<!-- ============================================================
+     SOBRE (ficha técnica completa)
+     ============================================================ -->
+<section class="secao sobre" id="sobre">
+    <h2 class="secao-titulo">Sobre o <strong>Especial Estilo Black Music</strong></h2>
+    <p><span class="rotulo">Coordenação:</span> Equipe Pedagógica Musicflix</p>
+    <p><span class="rotulo">Conteúdo:</span> Grooves de Funk, Acordes de Soul, Neo-Soul, R&B, Swing, Rearmonização, Fraseado e Timbres</p>
+    <p><span class="rotulo">Vertentes:</span> Soul, Funk, R&B, Neo-Soul, Motown</p>
+    <p><span class="rotulo">Este curso é:</span> Completo, 100% Gratuito, Prático e Didático</p>
+    <p><span class="rotulo">Acesso:</span> Curso Completo Ilimitado e Gratuito (Top 1 em Estilos)</p>
+    <p>
+        <span class="rotulo">Classificação indicativa:</span>
+        <span class="classificacao classificacao-L" title="Livre para todas as idades">L</span>
+        Livre para todas as idades
+    </p>
+</section>
+
+</main>
+
+<!-- ============================================================
+     RODAPÉ: links finais da página
+     ============================================================ -->
+<footer class="rodape">
+    <ul class="rodape-links">
+        <li><a href="#sobre">Central de Ajuda</a></li>
+        <li><a href="#episodios">Aulas Gratuitas</a></li>
+        <li><a href="index.html">Sobre a Musicflix</a></li>
+        <li><a href="index.html#series">Todos os Cursos</a></li>
+        <li><a href="#sobre">Termos de Uso</a></li>
+        <li><a href="#sobre">Privacidade</a></li>
+        <li><a href="#sobre">Avisos legais</a></li>
+        <li><a href="#sobre">Entre em contato</a></li>
+    </ul>
+
+    <!-- <details> abre e fecha sozinho quando clicado (sem JavaScript!) -->
+    <details class="codigo-servico">
+        <summary>Código do curso</summary>
+        <p>Seu código é: 2026-BLACK-FREE</p>
+    </details>
+
+    <!-- TROQUE "Foltts" pelo seu nome -->
+    <p>&copy; 2026 Musicflix &middot; feito com HTML e CSS por Musicflix</p>
+    <p class="rodape-aviso">
+        Projeto educacional gratuito, sem fins lucrativos. Nomes, imagens e aulas pertencem aos seus respectivos criadores.
+        Os vídeos são exibidos pelo <a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a>.
+    </p>
+</footer>
+
+<!-- =========================================================================
+     BARRA DE NAVEGAÇÃO DO CELULAR (só aparece em telas pequenas)
+     Igual aos aplicativos: atalhos fixos na parte de baixo da tela.
+     O "Buscar" é um <label> ligado ao campo de busca: tocar nele abre a busca!
+     ========================================================================= -->
+<nav class="navegacao-celular" aria-label="Navegação do celular">
+    <a href="index.html"><span class="material-symbols-outlined">home</span>Início</a>
+    <a href="index.html#series"><span class="material-symbols-outlined">tv</span>Cursos</a>
+    <a href="index.html#filmes" class="ativo"><span class="material-symbols-outlined">movie</span>Estilos</a>
+    <label for="busca-campo"><span class="material-symbols-outlined">search</span>Buscar</label>
+    <a href="index.html#minha-lista"><span class="material-symbols-outlined">bookmark</span>Minha lista</a>
+</nav>
+
+</body>
+</html>
